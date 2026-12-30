@@ -1,0 +1,405 @@
+/* The Limits page, the gauges, the chips. Colours come from the theme; each tool has a hue of its own. */
+:root {
+  --limits-claude: #b4532f;
+  --limits-codex: #5b45c9;
+  --limits-opencode: #1d6fb8;
+}
+
+[data-theme='dark'] {
+  --limits-claude: #e07a55;
+  --limits-codex: #8f7cf7;
+  --limits-opencode: #5fa8ff;
+}
+
+.limits-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  max-width: 920px;
+  min-width: 0;
+}
+
+.limits-page .muted {
+  color: var(--muted);
+  font-size: var(--t-sm);
+}
+
+.limits-page .lim-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  align-items: start;
+  gap: var(--s3);
+}
+
+.limits-page .lim-cards > .empty {
+  grid-column: 1 / -1;
+}
+
+.limits-page .lim-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  padding: var(--s3) var(--s4) var(--s4);
+  box-shadow: var(--shadow);
+}
+
+.limits-page .lim-h {
+  margin: 0;
+  font-size: var(--t-lg);
+  line-height: var(--lh-lg);
+}
+
+.limits-page .lim-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.limits-page .lim-top .gauge {
+  width: 72px;
+  height: 72px;
+  margin: 4px;
+}
+
+.limits-page .meter {
+  margin-top: var(--s3);
+}
+
+.limits-page .mrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s3);
+  font-size: var(--t-sm);
+}
+
+.limits-page .mrow b {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--t-md);
+}
+
+.limits-page .mrow .muted {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.limits-page .bar-track {
+  height: 8px;
+  margin-top: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+
+.limits-page .bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--w-done);
+}
+
+.limits-page .bar-fill.warm {
+  background: var(--w-limited);
+}
+
+.limits-page .bar-fill.hot {
+  background: var(--danger);
+}
+
+.limits-page .lm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.limits-page .lm-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.limits-page .lm-seg button {
+  min-height: var(--hit);
+  padding: 0 var(--s3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--muted);
+  font: var(--t-sm) / var(--lh-sm) var(--font-ui);
+  cursor: pointer;
+}
+
+.limits-page .lm-seg button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.limits-page .usage {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.limits-page .usage:empty {
+  display: none;
+}
+
+.limits-page .usage > .empty,
+.limits-page .usage > .muted {
+  padding: var(--s3);
+}
+
+.limits-page .lm-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.limits-page .lm-tbl th,
+.limits-page .lm-tbl td {
+  padding: var(--s2);
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.limits-page .lm-tbl th:first-child,
+.limits-page .lm-tbl td:first-child {
+  max-width: 14em;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+
+.limits-page .lm-tbl th {
+  color: var(--muted);
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+}
+
+.limits-page .lm-tbl tfoot td {
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+/* on a phone each row of the table is a small card, so that no column is out of sight */
+@media (max-width: 719px) {
+  .limits-page .lm-tbl,
+  .limits-page .lm-tbl tbody,
+  .limits-page .lm-tbl tfoot {
+    display: block;
+  }
+
+  .limits-page .lm-tbl thead {
+    display: none;
+  }
+
+  .limits-page .lm-tbl tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1) var(--s3);
+    padding: var(--s2) var(--s3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .limits-page .lm-tbl tfoot tr {
+    border-bottom: 0;
+  }
+
+  .limits-page .lm-tbl td {
+    padding: 0;
+    border: 0;
+  }
+
+  .limits-page .lm-tbl td:first-child {
+    width: 100%;
+    max-width: none;
+    font-weight: 700;
+  }
+
+  .limits-page .lm-tbl td[data-label]::before {
+    content: attr(data-label) ' ';
+    color: var(--muted);
+    font-weight: 400;
+  }
+}
+
+/* gauges (gauge.js): outer ring = 5-hour session, inner = week or month, centre = H:MM until the session resets */
+.gauge {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  overflow: visible;
+}
+
+.gauge circle {
+  fill: none;
+}
+
+.gg-trk {
+  stroke: var(--border);
+  stroke-width: 4.2;
+}
+
+.gin .gg-trk {
+  stroke-width: 3.6;
+}
+
+.gg-fill {
+  stroke: var(--hue);
+  stroke-width: 4.2;
+  stroke-linecap: round;
+  transition:
+    stroke-dasharray 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    stroke 0.3s;
+}
+
+.gin .gg-fill {
+  stroke-width: 3.6;
+  opacity: 0.78;
+}
+
+.gauge.o-warm .gout .gg-fill,
+.gauge.i-warm .gin .gg-fill {
+  stroke: var(--w-limited);
+}
+
+.gauge.o-hot .gout .gg-fill,
+.gauge.i-hot .gin .gg-fill {
+  stroke: var(--danger);
+}
+
+.gauge.stale .gg-trk {
+  stroke-dasharray: 3 3;
+}
+
+.gauge.stale .gg-fill {
+  opacity: 0.45;
+}
+
+.gauge.old .gg-fill {
+  opacity: 0.6;
+}
+
+.gtime {
+  fill: var(--text);
+  font:
+    700 9px/1 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.gtime.long {
+  font-size: 7.4px;
+}
+
+.gmark {
+  fill: var(--w-limited);
+  font:
+    800 11px system-ui,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.gauge.lv-hot .gmark {
+  fill: var(--danger);
+}
+
+.gauge.mini {
+  width: 22px;
+  height: 22px;
+}
+
+.gauge.mini .gg-trk,
+.gauge.mini .gg-fill {
+  stroke-width: 6;
+}
+
+.gauge.mini .gg-fill {
+  transition: none;
+}
+
+/* a gauge of nothing but zero draws no dot at its start */
+.gauge .gg-fill[stroke-dasharray^='0 '] {
+  stroke: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-fill {
+    transition: none;
+  }
+}
+
+.limits-chips {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.limits-chips[hidden] {
+  display: none;
+}
+
+.lim-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: var(--hit);
+  min-height: var(--hit);
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--muted);
+  font: var(--t-xs) / var(--lh-xs) var(--font-ui);
+  cursor: pointer;
+}
+
+.lim-chip:hover {
+  background: var(--surface-2);
+}
+
+.lim-chip span:empty {
+  display: none;
+}
+
+.lim-chip.lv-warm {
+  color: var(--w-limited);
+}
+
+.lim-chip.lv-hot {
+  color: var(--danger);
+}
+
+@media (max-width: 719px) {
+  .limits-chips {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .lim-chip {
+    gap: var(--s2);
+    padding-inline: var(--s2);
+    border-color: var(--border);
+  }
+}
+
+.limits-banner.tone-error {
+  color: var(--danger);
+}
+
+.limits-banner.tone-warn {
+  color: var(--w-limited);
+}

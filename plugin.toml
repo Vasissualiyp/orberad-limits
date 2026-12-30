@@ -1,0 +1,39 @@
+manifest = 1
+id = "limits"
+name = "Limits"
+version = "0.1.0"
+description = "Usage windows of your coding harnesses, with gauges, a warning in chats, and cost and throughput."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.13,<2"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = [
+  { name = "sh", reason = "runs the status line recorder and your own status line command", optional = true },
+]
+services = [
+  { name = "opencode usage endpoint", reason = "opencode subscription windows, only when switched on", optional = true },
+]
+
+[uses]
+network = [
+  "opencode_url (default https://opencode.ai/...), only with opencode_enabled",
+  "your other machines over the base's own ssh transport",
+]
+files = [
+  "reads the Claude Code user settings file and the .claude settings of a new agent's directory",
+  "reads Codex rollouts and the transcripts of agents (numbers only)",
+  "reads the opencode key file you name",
+  "writes the Claude Code user settings file, only on statusline install/uninstall",
+]
+programs = ["sh (your status line command)", "python (the recorder Claude Code runs)"]
+
+[entry]
+python = "actl_limits:contributor"
+node = "actl_limits.node:contributor"
