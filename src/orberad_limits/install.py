@@ -12,9 +12,9 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.errors import Refused
+from orberad.kernel.paths import Paths
+from orberad.kernel.store import JsonStore
 
 from .chain import OURS, command_of, statusline_of
 from .files import plain, read

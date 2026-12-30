@@ -1,4 +1,4 @@
-"""The status line recorder Claude Code runs: `python -m actl_limits.statusline`.
+"""The status line recorder Claude Code runs: `python -m orberad_limits.statusline`.
 
 It reads the status line JSON on stdin, keeps the usage windows and the cost, and prints the
 person's own status line when they have one, else a short one of ours. It never fails: whatever
@@ -92,7 +92,7 @@ def statusline(raw: str, *, paths, env: Mapping[str, str], now: float) -> str:
         payload = {}
     try:
         if paths is not None:
-            from agentctl_core.kernel import config
+            from orberad.kernel import config
 
             from .settings import Settings, from_config
 
@@ -120,10 +120,10 @@ def main() -> int:
     except Exception:
         raw = ""
     try:
-        from agentctl_core.kernel.paths import Paths
+        from orberad.kernel.paths import Paths
 
         # without a home the core takes the account's own, and its config may name a command
-        named = os.environ.get("ACTL_HOME") or os.environ.get("HOME")
+        named = os.environ.get("ORBERAD_HOME") or os.environ.get("HOME")
         paths = Paths.from_env() if named else None
         line = statusline(raw, paths=paths, env=os.environ, now=time.time())
     except Exception:
@@ -136,23 +136,24 @@ def main() -> int:
 def command(*, with_home: bool, env: Mapping[str, str] | None = None) -> str:
     """The shell command for Claude's `statusLine`. It names this installation's own files (a
     directory or a zip); when they are gone (the plugin was updated or removed) it falls back to
-    `actl`, and then to `~`. The path is added inside the program, so the person's own command, run
-    as a chain, keeps their environment. `-s`: no code from the site directory of a home."""
-    import agentctl_core
+    `orberad`, and then to `~`. The path is added inside the program, so the person's own
+    command, run as a chain, keeps their environment. `-s`: no code from the site directory of a
+    home."""
+    import orberad
 
     env = os.environ if env is None else env
     roots = [
         str(Path(__file__).absolute().parent.parent),
-        str(Path(agentctl_core.__file__).absolute().parent.parent),
+        str(Path(orberad.__file__).absolute().parent.parent),
     ]
     code = (
         f"import runpy, sys; sys.path[:0] = {roots!r}; "
-        "runpy.run_module('actl_limits.statusline', run_name='__main__', alter_sys=True)"
+        "runpy.run_module('orberad_limits.statusline', run_name='__main__', alter_sys=True)"
     )
-    home = env.get("ACTL_HOME") if with_home else None
-    before = f"ACTL_HOME={shlex.quote(home)} " if home else ""
+    home = env.get("ORBERAD_HOME") if with_home else None
+    before = f"ORBERAD_HOME={shlex.quote(home)} " if home else ""
     ours = before + shlex.join([sys.executable, "-P", "-s", "-B", "-c", code])
-    other = f"{before}actl limits statusline record"
+    other = f"{before}orberad limits statusline record"
     return f"{ours} 2>/dev/null || {other} 2>/dev/null || echo '~'"
 
 

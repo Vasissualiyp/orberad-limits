@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.contrib import (
+from orberad.kernel.contrib import (
     AssetBundle,
     CliCommand,
     Policy,
@@ -13,7 +13,7 @@ from agentctl_core.kernel.contrib import (
     SettingsSchema,
     Worker,
 )
-from agentctl_core.kernel.lazy import lazy
+from orberad.kernel.lazy import lazy
 
 from .node import Service, register_shared
 from .settings import SCHEMA, read
@@ -32,16 +32,16 @@ def register(api: Any) -> None:
         CliCommand(
             "limits",
             "usage windows of your harnesses, cost and throughput",
-            "actl_limits.cli:Command",
+            "orberad_limits.cli:Command",
         ),
     )
-    refresh = lazy("actl_limits.fleet:refresh")
+    refresh = lazy("orberad_limits.fleet:refresh")
     every = max(10.0, min(60.0, s.fleet_poll_s))
     add(
         "core.workers",
         Worker("limits.refresh", lambda stop: refresh(api.paths, s, api.clock), every=every),
     )
-    usage_refresh = lazy("actl_limits.usage:refresh")
+    usage_refresh = lazy("orberad_limits.usage:refresh")
     add(
         "core.workers",
         Worker(
@@ -53,7 +53,7 @@ def register(api: Any) -> None:
     add("core.settings", SettingsSchema("limits", "server", SCHEMA))
     # the table asks the other machines each time: no more often than a search does
     for name, rate in (("snapshot", None), ("usage", "grep")):
-        handler = lazy(f"actl_limits.web:{name}")
+        handler = lazy(f"orberad_limits.web:{name}")
         add(
             "core.routes",
             Route(

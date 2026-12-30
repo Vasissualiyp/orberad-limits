@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import os
 
-from actl_limits.tokens import FIELDS, SOURCES, codex_tokens, sum_transcript
+from orberad_limits.tokens import FIELDS, SOURCES, codex_tokens, sum_transcript
 
 
 def reply(*numbers: int) -> str:

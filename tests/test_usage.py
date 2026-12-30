@@ -7,11 +7,11 @@ from datetime import UTC, datetime
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
-from actl_limits import usage
-from actl_limits.files import read, store
 from conftest import DAY, HOUR, NOW
+from orberad_limits import usage
+from orberad_limits.files import read, store
 
 
 @pytest.mark.parametrize(
@@ -149,7 +149,7 @@ def test_a_report_for_a_viewer_names_no_agent():
 
 @pytest.fixture
 def others(monkeypatch) -> dict:
-    from agentctl_core.hosts import inventory, node
+    from orberad.hosts import inventory, node
 
     answers: dict = {}
 

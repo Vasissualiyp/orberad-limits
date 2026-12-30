@@ -7,12 +7,12 @@ import os
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.testing import plugins
+from orberad.testing import plugins
 
-from actl_limits.files import store
-from actl_limits.node import launch_settings
-from actl_limits.settings import Settings
 from conftest import TREE, used
+from orberad_limits.files import store
+from orberad_limits.node import launch_settings
+from orberad_limits.settings import Settings
 
 YEAR_2100 = 4_102_444_800
 
@@ -45,7 +45,7 @@ def start(tmp_path):
 
 def test_an_agent_gets_the_recorder(start):
     line = start({})["statusLine"]
-    assert (line["type"], "actl_limits.statusline" in line["command"]) == ("command", True)
+    assert (line["type"], "orberad_limits.statusline" in line["command"]) == ("command", True)
     assert start({}, statusline_inject=False) is None
 
 

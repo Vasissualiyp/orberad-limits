@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
+from orberad.kernel.clock import FakeClock
 
-from actl_limits.files import store
-from actl_limits.settings import Settings
-from actl_limits.windows import Windows, exhausted, hold_of, merge
 from conftest import DAY, FAR, LATER, NOW, SOON, codex_day, reading, used
+from orberad_limits.files import store
+from orberad_limits.settings import Settings
+from orberad_limits.windows import Windows, exhausted, hold_of, merge
 
 
 @pytest.fixture

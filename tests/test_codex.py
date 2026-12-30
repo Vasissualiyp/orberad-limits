@@ -7,10 +7,10 @@ import os
 
 import pytest
 
-from actl_limits import codex
-from actl_limits.files import read, store
-from actl_limits.settings import Settings
 from conftest import FAR, LATER, NOW, SOON, codex_day, reading, used
+from orberad_limits import codex
+from orberad_limits.files import read, store
+from orberad_limits.settings import Settings
 
 
 def parse(*lines: str) -> dict | None:

@@ -11,7 +11,7 @@ from dataclasses import dataclass, fields
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel import log
+from orberad.kernel import log
 
 OPENCODE_URL = "https://opencode.ai/inference/go/v1/usage"
 
@@ -47,7 +47,7 @@ FILE_ONLY = frozenset(
     }
 )
 TITLES = {
-    "statusline_inject": "Add the usage recorder to Claude Code agents that actl starts",
+    "statusline_inject": "Add the usage recorder to Claude Code agents that orberad starts",
     "statusline_chain": "Command whose output is the status line (empty: your own)",
     "claude_settings": "Claude Code user settings file (empty: the usual one)",
     "codex_home": "Codex home directory (empty: the usual one)",

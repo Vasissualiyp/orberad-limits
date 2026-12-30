@@ -8,14 +8,14 @@ import stat
 from pathlib import Path
 
 import pytest
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
-from actl_limits import install
-from actl_limits.files import read, store
-from actl_limits.settings import Settings
 from conftest import NOW
+from orberad_limits import install
+from orberad_limits.files import read, store
+from orberad_limits.settings import Settings
 
-OURS = "python -c actl_limits.statusline"
+OURS = "python -c orberad_limits.statusline"
 OWN = {"type": "command", "command": "tern-line --wide", "padding": 2}
 
 

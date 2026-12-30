@@ -1,4 +1,4 @@
-"""`actl limits` as a command."""
+"""`orberad limits` as a command."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import time
 import pytest
 
 from conftest import used
-from realserver import actl, home_env, put
+from realserver import home_env, orberad, put
 
 YEAR_2100 = 4_102_444_800
 
@@ -19,7 +19,7 @@ def run(tmp_path):
     env = home_env(tmp_path / "h")
 
     def command(*args: str, **options) -> subprocess.CompletedProcess:
-        return actl(env, "limits", *args, **options)
+        return orberad(env, "limits", *args, **options)
 
     command.home, command.env = tmp_path / "h", env
     return command
@@ -29,7 +29,7 @@ def test_before_there_is_anything(run):
     done = run()
     assert (done.returncode, done.stdout) == (
         0,
-        "claude    no data yet (run: actl limits statusline install)\ncodex     no data yet\n",
+        "claude    no data yet (run: orberad limits statusline install)\ncodex     no data yet\n",
     )
     assert json.loads(run("--json").stdout) == {"tools": [], "missing": ["claude", "codex"]}
 
@@ -92,7 +92,7 @@ def test_nothing_is_written_without_a_yes(run, settings, mode):
 def test_an_agent_cannot_change_the_settings(run, settings, mode, agent):
     """Whatever it calls itself."""
     before = settings.read_bytes()
-    run.env["ACTL_AGENT"] = agent
+    run.env["ORBERAD_AGENT"] = agent
     done = run("statusline", mode, "--yes")
     assert done.returncode == 3 and "not an agent" in done.stderr
     assert settings.read_bytes() == before

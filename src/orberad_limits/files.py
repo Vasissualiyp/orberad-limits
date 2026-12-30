@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.paths import Paths
+from orberad.kernel.store import JsonStore
 
 
 def store(paths: Paths, name: str) -> JsonStore:

@@ -6,10 +6,10 @@ import os
 import threading
 from typing import Any
 
-from agentctl_core.hosts import inventory, node
-from agentctl_core.kernel import log
-from agentctl_core.kernel.errors import ActlError, Refused
-from agentctl_core.kernel.paths import Paths
+from orberad.hosts import inventory, node
+from orberad.kernel import log
+from orberad.kernel.errors import OrberadError, Refused
+from orberad.kernel.paths import Paths
 
 from .files import read, store
 from .model import clean
@@ -52,7 +52,7 @@ def _entry(answer: Any, old: dict, now: float) -> dict | None:
         return None
     if now - float(old.get("polled_at") or 0) > FLEET_KEEP_S:
         return None
-    word = answer.code if isinstance(answer, ActlError) else "timeout"
+    word = answer.code if isinstance(answer, OrberadError) else "timeout"
     return {**old, "error": word}
 
 

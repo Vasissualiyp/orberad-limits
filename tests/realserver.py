@@ -9,29 +9,29 @@ import sys
 import time
 from pathlib import Path
 
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import plugins
-from agentctl_core.testing.web import PERSON
+from orberad.kernel.paths import Paths
+from orberad.testing import plugins
+from orberad.testing.web import PERSON
 
-from actl_limits.files import store
-from actl_limits.statusline import command
+from orberad_limits.files import store
+from orberad_limits.statusline import command
 
 TREE = Path(__file__).resolve().parent.parent
 SHOTS = TREE / "test-results" / "shots"
 
 
 def home_env(home: Path) -> dict[str, str]:
-    """The environment of a process whose ACTL_HOME has the plugin, without PYTHONPATH."""
+    """The environment of a process whose ORBERAD_HOME has the plugin, without PYTHONPATH."""
     plugins.home_with(TREE, home)
     env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
-    return {**env, "ACTL_HOME": str(home)}
+    return {**env, "ORBERAD_HOME": str(home)}
 
 
-def actl(
+def orberad(
     env: dict[str, str], *args: str, person: bool = True, stdin: str | None = None
 ) -> subprocess.CompletedProcess:
-    """An `actl` command as a person types it; else as whatever runs these tests is seen."""
-    program = ["-c", PERSON] if person else ["-m", "agentctl_core"]
+    """An `orberad` command as a person types it; else as whatever runs these tests is seen."""
+    program = ["-c", PERSON] if person else ["-m", "orberad"]
     return subprocess.run(
         [sys.executable, "-P", *program, *args],
         env=env,
@@ -73,4 +73,4 @@ def payload(five: float, week: float = 34.0, **more) -> dict:
 
 def put(home: Path, name: str, data: dict) -> None:
     """Write one of the plugin's state files in a server's home."""
-    store(Paths.from_env({"ACTL_HOME": str(home)}), name).write(data)
+    store(Paths.from_env({"ORBERAD_HOME": str(home)}), name).write(data)

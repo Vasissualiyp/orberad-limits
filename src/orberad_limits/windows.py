@@ -7,8 +7,8 @@ import time
 from collections.abc import Callable, Mapping
 from typing import Any
 
-from agentctl_core.kernel import log
-from agentctl_core.kernel.paths import Paths
+from orberad.kernel import log
+from orberad.kernel.paths import Paths
 
 from . import codex, opencode, text
 from .files import read, store

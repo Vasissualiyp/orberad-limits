@@ -1,4 +1,4 @@
-"""`actl limits [--local] [--json]`, `actl limits usage`, `actl limits statusline ...`."""
+"""`orberad limits [--local] [--json]`, `orberad limits usage`, `orberad limits statusline ...`."""
 
 from __future__ import annotations
 
@@ -7,9 +7,9 @@ import os
 import sys
 from typing import Any, TextIO
 
-from agentctl_core.agents.rails import cli_actor
-from agentctl_core.cli.output import clean, emit_json
-from agentctl_core.kernel.errors import Refused
+from orberad.agents.rails import cli_actor
+from orberad.cli.output import clean, emit_json
+from orberad.kernel.errors import Refused
 
 from . import install, usage_cli
 from .files import store
@@ -20,7 +20,7 @@ from .statusline import main as record
 from .text import summary_line
 from .windows import Windows, refresh_local
 
-NO_RECORDER = " (run: actl limits statusline install)"
+NO_RECORDER = " (run: orberad limits statusline install)"
 NO_KEY = "no key (set opencode_key_file or opencode_key_env in [plugins.limits])"
 
 
@@ -95,7 +95,7 @@ def _status(args: argparse.Namespace, out: TextIO, service: Windows) -> int:
     else:
         print(clean(f"recorder: not installed in {found['file']}"), file=out)
     inject = "on" if found["inject"] else "off (statusline_inject)"
-    print(f"agents started by actl: {inject}", file=out)
+    print(f"agents started by orberad: {inject}", file=out)
     age = found["last_data_age_s"]
     word = "none yet" if age is None else f"{int(age // 60)} min ago"
     print(f"last Claude data: {word}", file=out)
@@ -106,7 +106,7 @@ def _change(args: argparse.Namespace, out: TextIO, service: Windows) -> int:
     mode = args.statusline_action
     if cli_actor().agent:
         raise Refused(
-            "inside_agent", f"a person runs `actl limits statusline {mode}`, not an agent"
+            "inside_agent", f"a person runs `orberad limits statusline {mode}`, not an agent"
         )
     path = claude_settings_path(service.settings, os.environ)
     if path is None:
@@ -120,7 +120,7 @@ def _change(args: argparse.Namespace, out: TextIO, service: Windows) -> int:
         for line in found["diff"]:
             print(clean(line), file=say)
         if mode == "install" and found["previous"] is not None:
-            print("Your own status line is kept and still shown: actl runs it.", file=say)
+            print("Your own status line is kept and still shown: orberad runs it.", file=say)
         if not args.yes and found["writable"]:
             if not sys.stdin.isatty():
                 raise Refused("confirm_required", "add --yes to write this without a terminal")

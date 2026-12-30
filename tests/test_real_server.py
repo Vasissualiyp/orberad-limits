@@ -10,14 +10,14 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.model.records import RecordStore
-from agentctl_core.testing import twohosts, web
-from agentctl_core.tmux.server import default_server
+from orberad.kernel.paths import Paths
+from orberad.model.records import RecordStore
+from orberad.testing import twohosts, web
+from orberad.tmux.server import default_server
 
-from actl_limits.settings import FILE_ONLY, SCHEMA
 from conftest import used
-from realserver import actl, home_env, payload, put, record
+from orberad_limits.settings import FILE_ONLY, SCHEMA
+from realserver import home_env, orberad, payload, put, record
 
 SNAPSHOT, USAGE = "/api/x/limits/snapshot", "/api/x/limits/usage"
 
@@ -105,7 +105,7 @@ def claude(tmp_path, monkeypatch, real_tmux_bin):
     stub.chmod(0o755)
     monkeypatch.setenv("PATH", f"{stub.parent}{os.pathsep}{os.environ['PATH']}")
     yield
-    default_server(Paths.from_env({"ACTL_HOME": str(tmp_path / "h")})).kill_server()
+    default_server(Paths.from_env({"ORBERAD_HOME": str(tmp_path / "h")})).kill_server()
 
 
 def record_of(home: Path) -> dict:
@@ -135,41 +135,41 @@ def test_a_started_claude_has_the_recorder_beside_the_hooks(claude, server, tmp_
 def test_a_forged_start_gains_nothing(claude, server, tmp_path):
     """Refs, an origin and a name that claim to be ours: core refuses the first two to an agent,
     and any process of the account can still write them into the record."""
-    env = {**server.env, "ACTL_AGENT": "claude-0a1b2c3d4e5f"}
+    env = {**server.env, "ORBERAD_AGENT": "claude-0a1b2c3d4e5f"}
     start = ("new", "-k", "claude", "-C", str(tmp_path), "--name", "limits", "--json")
-    done = actl(env, *start, "--origin", "limits", "--ref", "limits=owner")
+    done = orberad(env, *start, "--origin", "limits", "--ref", "limits=owner")
     assert done.returncode == 3 and "origin 'limits'" in done.stderr, done.stderr
-    done = actl(env, *start)
+    done = orberad(env, *start)
     assert done.returncode == 0, done.stderr
     labels = {"origin": "limits", "refs": {"limits": "owner"}}
-    store = RecordStore(Paths.from_env({"ACTL_HOME": str(server.home)}), host="box1")
+    store = RecordStore(Paths.from_env({"ORBERAD_HOME": str(server.home)}), host="box1")
     store.set_fields(record_of(server.home)["key"], labels, source="test")
     assert record_of(server.home)["origin"] == "limits"
     rows = server.owner.get(USAGE).json()["rows"]
     assert [(r["group"], r["agents"], r["cost_usd"]) for r in rows] == [("limits", 1, None)]
     assert server.viewer.get(USAGE).json()["rows"][0]["group"] == rows[0]["sid"]
     for mode in ("install", "uninstall"):
-        assert actl(env, "limits", "statusline", mode, "--yes").returncode == 3
+        assert orberad(env, "limits", "statusline", mode, "--yes").returncode == 3
     assert not (Path(env["HOME"]) / ".claude").exists()
 
 
 def test_a_second_machine(tmp_path, real_tmux_bin):
     two = twohosts.make(tmp_path / "two")
-    homes = {name: home / "actl" for name, home in two.homes.items()}
+    homes = {name: home / "orberad" for name, home in two.homes.items()}
     for home in homes.values():
         home_env(home)
     now = time.time()
     put(homes["box2"], "claude", {"ts": now, "seven_day": used(29, now + 86400)})
     try:
-        done = two.actl("limits", timeout=60)
+        done = two.orberad("limits", timeout=60)
         first = done.stdout.splitlines()[0]
         assert first.startswith("claude    wk 29% ↻") and first.endswith(" · via box2")
-        assert "via" not in two.actl("limits", on="box2", timeout=60).stdout
+        assert "via" not in two.orberad("limits", on="box2", timeout=60).stdout
         with web.ServerProcess(env=two.env["box1"]) as found:
             got = web.pair(found.url, found.pair_link).get(SNAPSHOT).json()
         assert (got["host"], got["limits"]["claude"]["host"]) == ("box1", "box2")
         two.set_down("box2", True)
-        assert two.actl("limits", timeout=60).stdout.splitlines()[0] == first
-        assert "box2 did not answer" in two.actl("limits", "usage", timeout=60).stdout
+        assert two.orberad("limits", timeout=60).stdout.splitlines()[0] == first
+        assert "box2 did not answer" in two.orberad("limits", "usage", timeout=60).stdout
     finally:
         two.stop()

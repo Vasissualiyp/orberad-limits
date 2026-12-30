@@ -10,10 +10,10 @@ from collections.abc import Mapping
 from datetime import datetime
 from typing import Any
 
-from agentctl_core import agents
-from agentctl_core.kernel import log
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.model import ids
+from orberad import agents
+from orberad.kernel import log
+from orberad.kernel.paths import Paths
+from orberad.model import ids
 
 from .files import read, store
 from .tokens import FIELDS, codex_tokens, sum_transcript
@@ -49,7 +49,7 @@ def _name(rec: Any) -> str | None:
     if rec.name:
         return rec.name
     try:
-        from agentctl_core.agents import names
+        from orberad.agents import names
 
         return names.display(rec)[0]
     except Exception:
@@ -187,7 +187,7 @@ def aggregate(
 
 def _groups() -> dict[str, str]:
     try:
-        from agentctl_core.groups import hub
+        from orberad.groups import hub
 
         registry = hub.view()
         names = {g.id: g.name for g in registry.groups}
@@ -198,7 +198,7 @@ def _groups() -> dict[str, str]:
 
 
 def _ask(host: str, since: float, out: dict) -> None:
-    from agentctl_core.hosts import node
+    from orberad.hosts import node
 
     try:
         out[host] = node.call(host, "limits.usage", {"since": since}, 15.0)
@@ -219,8 +219,8 @@ def _clean(item: Any, host: str) -> dict | None:
 
 def _remote(since: float) -> tuple[list[dict], list[str]]:
     """(items, machines that did not answer). A machine without the plugin is passed over."""
-    from agentctl_core.hosts import inventory
-    from agentctl_core.kernel.errors import Refused
+    from orberad.hosts import inventory
+    from orberad.kernel.errors import Refused
 
     names = [
         h.name for h in inventory.hosts() if not h.local and h.mode == "node" and h.error is None

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from actl_limits.claude import HEARTBEAT, THROTTLE, from_statusline, save_claude, save_cost
-from actl_limits.files import read, store
 from conftest import DAY, LATER, NOW, SOON, status, used
+from orberad_limits.claude import HEARTBEAT, THROTTLE, from_statusline, save_claude, save_cost
+from orberad_limits.files import read, store
 
 
 def save(paths, at: float, **windows) -> bool:

@@ -14,19 +14,19 @@ import zipfile
 from pathlib import Path
 from types import SimpleNamespace
 
-import agentctl_core
+import orberad
 import pytest
-from agentctl_core.kernel.paths import Paths
+from orberad.kernel.paths import Paths
 
-from actl_limits import chain
-from actl_limits import statusline as recorder
-from actl_limits.chain import CHAINED, chain_command, run_chain
-from actl_limits.files import read
-from actl_limits.settings import Settings, claude_settings_path
 from conftest import NOW, TREE, status
+from orberad_limits import chain
+from orberad_limits import statusline as recorder
+from orberad_limits.chain import CHAINED, chain_command, run_chain
+from orberad_limits.files import read
+from orberad_limits.settings import Settings, claude_settings_path
 
 SRC = str(TREE / "src")
-CORE = str(Path(agentctl_core.__file__).parent.parent)
+CORE = str(Path(orberad.__file__).parent.parent)
 SHELL = {"PATH": os.environ.get("PATH", ""), "HOME": os.environ["HOME"]}  # see homeguard
 
 
@@ -151,7 +151,7 @@ def test_a_settings_file_that_is_no_file(tmp_path):
     [
         ("printf 'two\\nlines\\n\\n'", "two\nlines"),
         ('read -r x; echo "got $x"', "got kite"),
-        ('echo "$ACTL_LIMITS_CHAINED"', "1"),
+        ('echo "$ORBERAD_LIMITS_CHAINED"', "1"),
         ("echo early; exec >&-; sleep 0.2", "early"),
         ("echo no; exit 4", None),
         ("echo wrong >&2", None),
@@ -243,7 +243,7 @@ def test_a_recorder_that_is_stopped_while_the_command_starts(tmp_path, moment):
     code = f"""
 import os, signal, subprocess, sys
 sys.path[:0] = [{SRC!r}, {CORE!r}]
-from actl_limits.chain import run_chain
+from orberad_limits.chain import run_chain
 start = subprocess.Popen
 def interrupted(*args, **options):
     if {moment!r} == "before":
@@ -320,7 +320,7 @@ def test_without_any_home_the_recorder_reads_and_runs_nothing(monkeypatch, capsy
     def never(*_: object, **__: object) -> None:
         raise AssertionError("a home was looked for, or a command started")
 
-    for name in ("HOME", "ACTL_HOME"):
+    for name in ("HOME", "ORBERAD_HOME"):
         monkeypatch.delenv(name)
     monkeypatch.setattr(Path, "home", never)
     monkeypatch.setattr(Paths, "from_env", never)
@@ -370,22 +370,22 @@ def test_when_the_plugin_is_gone(tmp_path):
     bare = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)}
     done = as_claude_does(command, bare)
     assert (done.returncode, done.stdout, done.stderr) == (0, "~\n", "")
-    # an `actl` that still has the plugin takes over, in the same home
-    actl = tmp_path / "bin" / "actl"
-    actl.parent.mkdir()
-    actl.write_text('#!/bin/sh\necho "$ACTL_HOME $*"\n')
-    actl.chmod(0o755)
-    done = as_claude_does(command, {**bare, "PATH": f"{actl.parent}:/usr/bin:/bin"})
-    assert done.stdout == f"{os.environ['ACTL_HOME']} limits statusline record\n"
+    # an `orberad` that still has the plugin takes over, in the same home
+    program = tmp_path / "bin" / "orberad"
+    program.parent.mkdir()
+    program.write_text('#!/bin/sh\necho "$ORBERAD_HOME $*"\n')
+    program.chmod(0o755)
+    done = as_claude_does(command, {**bare, "PATH": f"{program.parent}:/usr/bin:/bin"})
+    assert done.stdout == f"{os.environ['ORBERAD_HOME']} limits statusline record\n"
 
 
 def test_the_command_from_an_archive(tmp_path):
     archive = tmp_path / "a b.pyz"  # a path with a blank in it
     with zipfile.ZipFile(archive, "w") as pack:
-        for file in (TREE / "src" / "actl_limits").glob("*.py"):
-            pack.write(file, f"actl_limits/{file.name}")
+        for file in (TREE / "src" / "orberad_limits").glob("*.py"):
+            pack.write(file, f"orberad_limits/{file.name}")
     code = f"import sys; sys.path[:0] = [{str(archive)!r}, {CORE!r}]; "
-    code += "from actl_limits.statusline import command; print(command(with_home=True))"
+    code += "from orberad_limits.statusline import command; print(command(with_home=True))"
     made = subprocess.run(
         [sys.executable, "-P", "-c", code], capture_output=True, text=True, check=False
     )
@@ -397,7 +397,7 @@ def test_the_recorder_loads_little():
     """How fast it starts is seen by what it imports, not by a clock."""
     code = (
         f"import sys; sys.path[:0] = [{SRC!r}, {CORE!r}]\n"
-        "from actl_limits.statusline import main\nmain()\nprint(*sys.modules)\n"
+        "from orberad_limits.statusline import main\nmain()\nprint(*sys.modules)\n"
     )
     done = subprocess.run(
         [sys.executable, "-P", "-c", code], input="{", capture_output=True, text=True, check=True
@@ -409,6 +409,6 @@ def test_the_recorder_loads_little():
         "asyncio",
         "starlette",
         "urllib.request",
-        "agentctl_core.kernel.boot",
-        "agentctl_core.agents",
+        "orberad.kernel.boot",
+        "orberad.agents",
     }

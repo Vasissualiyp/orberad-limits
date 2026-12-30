@@ -14,7 +14,7 @@ import urllib.request
 from collections.abc import Mapping
 from urllib.parse import urlsplit
 
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.store import JsonStore
 
 from .files import plain
 from .settings import Settings, in_home
@@ -100,7 +100,7 @@ def fetch_opencode(
             headers={
                 "Authorization": f"Bearer {key}",
                 "Accept": "application/json",
-                "User-Agent": "actl-limits",
+                "User-Agent": "orberad-limits",
             },
         )
         with _opener(url).open(req, timeout=timeout) as r:

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from actl_limits.text import age_text, compact, fmt_time, summary_line, summary_lines
 from conftest import DAY, FAR, HOUR, LATER, NOW, SOON, used
+from orberad_limits.text import age_text, compact, fmt_time, summary_line, summary_lines
 
 
 @pytest.mark.parametrize(

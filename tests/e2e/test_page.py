@@ -10,12 +10,12 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import browser, web
-from agentctl_core.tmux.server import default_server
+from orberad.kernel.paths import Paths
+from orberad.testing import browser, web
+from orberad.tmux.server import default_server
 from playwright.sync_api import expect
 
-from actl_limits.files import read
+from orberad_limits.files import read
 from realserver import SHOTS, home_env, payload, put, record
 
 pytestmark = pytest.mark.e2e
@@ -133,7 +133,7 @@ def claude_stub(tmp_path, monkeypatch, real_tmux_bin):
     stub.chmod(0o755)
     monkeypatch.setenv("PATH", f"{stub.parent}{os.pathsep}{os.environ['PATH']}")
     yield
-    default_server(Paths.from_env({"ACTL_HOME": str(tmp_path / "h")})).kill_server()
+    default_server(Paths.from_env({"ORBERAD_HOME": str(tmp_path / "h")})).kill_server()
 
 
 @pytest.mark.parametrize(("size", "theme"), [("desktop", "light"), ("phone", "dark")])
@@ -149,8 +149,8 @@ def test_a_real_server_from_the_recorder_to_banner_and_chips(tmp_path, claude_st
         session = page.evaluate("fetch('/api/session').then(r => r.json())")
         ref = page.evaluate(
             """([csrf, cwd]) => fetch('/api/new', {method: 'POST', headers: {
-                'content-type': 'application/json', 'x-actl-csrf': csrf, 'x-actl-via': 'click'},
-                body: JSON.stringify({kind: 'claude', cwd})}).then(r => r.json())
+                'content-type': 'application/json', 'x-orberad-csrf': csrf, 'x-orberad-via':
+                'click'}, body: JSON.stringify({kind: 'claude', cwd})}).then(r => r.json())
                 .then(r => r.card.ref)""",
             [session["csrf"], str(tmp_path)],
         )

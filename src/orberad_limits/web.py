@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
 from .usage import BY, DAY, anonymous, report
 

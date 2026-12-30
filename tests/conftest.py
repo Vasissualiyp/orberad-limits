@@ -8,12 +8,12 @@ import time
 from pathlib import Path
 
 import pytest
-from agentctl_core.kernel.paths import Paths
+from orberad.kernel.paths import Paths
 
 import homeguard  # before anything of the plugin: from here on no home is the real one
-from actl_limits import chain, install, node
+from orberad_limits import chain, install, node
 
-pytest_plugins = ["agentctl_core.testing.isolation"]
+pytest_plugins = ["orberad.testing.isolation"]
 
 TREE = Path(__file__).resolve().parent.parent
 NOW = 2_000_000_000.0  # the clock of the parts that take one

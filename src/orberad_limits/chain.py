@@ -13,8 +13,8 @@ import time
 from collections.abc import Callable, Iterator, Mapping
 from pathlib import Path
 
-OURS = "actl_limits.statusline"
-CHAINED = "ACTL_LIMITS_CHAINED"
+OURS = "orberad_limits.statusline"
+CHAINED = "ORBERAD_LIMITS_CHAINED"
 OUTPUT_MAX = 65536
 SETTINGS_MAX = 4 * 1024 * 1024
 ENDINGS = (signal.SIGTERM, signal.SIGHUP, signal.SIGINT)

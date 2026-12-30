@@ -1,12 +1,12 @@
-"""`actl limits usage`."""
+"""`orberad limits usage`."""
 
 from __future__ import annotations
 
 import argparse
 from typing import TextIO
 
-from agentctl_core.cli.output import clean, emit_json, pad, width
-from agentctl_core.kernel.errors import Refused
+from orberad.cli.output import clean, emit_json, pad, width
+from orberad.kernel.errors import Refused
 
 from .usage import BY, parse_since, report
 

@@ -1,9 +1,9 @@
 // The numbers behind a gauge (gauge.js), and what the cards and chips make of a passed window.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { measure, settled } from '../../src/actl_limits/static/cards.js';
-import { chipText, warm } from '../../src/actl_limits/static/chips.js';
-import { fmtWhen, fmtWorking } from '../../src/actl_limits/static/dom.js';
+import { measure, settled } from '../../src/orberad_limits/static/cards.js';
+import { chipText, warm } from '../../src/orberad_limits/static/chips.js';
+import { fmtWhen, fmtWorking } from '../../src/orberad_limits/static/dom.js';
 import {
   ageWord,
   arc,
@@ -11,7 +11,7 @@ import {
   hmm,
   keepLimits,
   level,
-} from '../../src/actl_limits/static/gauge.js';
+} from '../../src/orberad_limits/static/gauge.js';
 
 const S = 2_000_000_000; // now, in seconds
 const NOW = S * 1000;

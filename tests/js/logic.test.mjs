@@ -1,7 +1,7 @@
 // The rules of the chat banner (logic.js).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { bannerFor, depleted, left, limitWarnings } from '../../src/actl_limits/static/logic.js';
+import { bannerFor, depleted, left, limitWarnings } from '../../src/orberad_limits/static/logic.js';
 
 const S = 2_000_000_000;
 const NOW = S * 1000;

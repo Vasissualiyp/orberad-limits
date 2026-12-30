@@ -24,7 +24,7 @@ export function clear(el, ...kids) {
   return el;
 }
 
-/** 15:05 today, Fri 09:05 within six days, else Jun 07 (as `actl limits`). */
+/** 15:05 today, Fri 09:05 within six days, else Jun 07 (as `orberad limits`). */
 export function fmtWhen(epoch, nowMs) {
   const d = new Date(epoch * 1000),
     n = new Date(nowMs);

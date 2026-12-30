@@ -1,9 +1,9 @@
-"""The table of `actl limits usage`."""
+"""The table of `orberad limits usage`."""
 
 from __future__ import annotations
 
-from actl_limits.usage import SUMS
-from actl_limits.usage_cli import usage_table
+from orberad_limits.usage import SUMS
+from orberad_limits.usage_cli import usage_table
 
 
 def row(group: str, agents: int, **numbers) -> dict:

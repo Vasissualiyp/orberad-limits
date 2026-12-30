@@ -102,7 +102,7 @@ function card(kind, d, now, snap) {
 }
 
 export const EMPTY =
-  'No limit data yet. Claude Code needs the status line recorder: run actl limits statusline install.';
+  'No limit data yet. Claude Code needs the status line recorder: run orberad limits statusline install.';
 
 /** Draw the cards of a snapshot into `el`. */
 export function drawCards(el, snap, now) {

@@ -11,12 +11,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
+from orberad.kernel.clock import FakeClock
 
-from actl_limits import fleet, opencode
-from actl_limits.files import read, store
-from actl_limits.settings import Settings
 from conftest import FAR, LATER, NOW, SOON, used
+from orberad_limits import fleet, opencode
+from orberad_limits.files import read, store
+from orberad_limits.settings import Settings
 
 SECRET = "not-a-real-key-5d1f"
 

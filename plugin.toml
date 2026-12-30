@@ -35,5 +35,5 @@ files = [
 programs = ["sh (your status line command)", "python (the recorder Claude Code runs)"]
 
 [entry]
-python = "actl_limits:contributor"
-node = "actl_limits.node:contributor"
+python = "orberad_limits:contributor"
+node = "orberad_limits.node:contributor"

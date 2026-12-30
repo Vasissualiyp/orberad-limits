@@ -3,23 +3,23 @@
 from __future__ import annotations
 
 import pytest
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import web as testweb
+from orberad.kernel.paths import Paths
+from orberad.testing import web as testweb
 
-import actl_limits
-from actl_limits.files import store
+import orberad_limits
 from conftest import used
+from orberad_limits.files import store
 
 YEAR_2100 = 4_102_444_800
 
 
 @pytest.fixture
 def server(monkeypatch):
-    from actl_limits import usage
+    from orberad_limits import usage
 
     monkeypatch.setattr(usage.agents, "list_agents", lambda **_: [])
     monkeypatch.setattr(usage, "_remote", lambda since: ([], []))
-    with testweb.InProcessServer([actl_limits.contributor]) as found:
+    with testweb.InProcessServer([orberad_limits.contributor]) as found:
         yield found
 
 

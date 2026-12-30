@@ -1,8 +1,8 @@
-"""What exists in every process of the plugin, also where only the node entry loads (`actl node
-call`, `actl mcp`, a machine that runs the base from an archive): the node operations, the fleet
+"""What exists in every process of the plugin, also where only the node entry loads (`orberad node
+call`, `orberad mcp`, a machine that runs the base from an archive): the node operations, the fleet
 tool and the recorder for agents started there.
 
-Standard library and agentctl_core only at import time."""
+Standard library and orberad only at import time."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ import os
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.contrib import LaunchSettings, McpTool, NodeOp
-from agentctl_core.kernel.lazy import lazy
+from orberad.kernel.contrib import LaunchSettings, McpTool, NodeOp
+from orberad.kernel.lazy import lazy
 
 from .chain import OURS, statusline_of
 from .mcp import SCHEMA as TOOL_SCHEMA
@@ -25,7 +25,7 @@ DESCRIPTION = (
 
 
 def make_service(api: Any, s: Settings) -> Any:
-    from agentctl_core.model.ids import own_host
+    from orberad.model.ids import own_host
 
     from .windows import Windows
 
@@ -45,7 +45,7 @@ class Service:
 
 
 def launch_settings(spec: Any, s: Settings) -> dict | None:
-    """The `statusLine` of an agent actl starts: our recorder, which shows the person's own line.
+    """The `statusLine` of an agent orberad starts: our recorder, which shows the person's own line.
     None when switched off, or when the agent's project sets its own status line (which ours
     would hide, and which is not ours to run)."""
     if not s.statusline_inject:
@@ -63,9 +63,9 @@ def launch_settings(spec: Any, s: Settings) -> dict | None:
 
 
 def register_shared(api: Any, service: Service, s: Settings) -> None:
-    show = lazy("actl_limits.mcp:limits_show")
-    node_windows = lazy("actl_limits.fleet:node_op")
-    node_usage = lazy("actl_limits.usage:node_op")
+    show = lazy("orberad_limits.mcp:limits_show")
+    node_windows = lazy("orberad_limits.fleet:node_op")
+    node_usage = lazy("orberad_limits.usage:node_op")
     keep = s.usage_keep_days
     add = api.points.contribute
     add(

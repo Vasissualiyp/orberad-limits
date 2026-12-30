@@ -1,4 +1,4 @@
-"""The node entry: light, complete, and answering `actl node call`."""
+"""The node entry: light, complete, and answering `orberad node call`."""
 
 from __future__ import annotations
 
@@ -9,14 +9,14 @@ import sys
 import pytest
 
 from conftest import used
-from realserver import actl, home_env, put
+from realserver import home_env, orberad, put
 
-# What `actl node call` and `actl mcp` boot, and what it brought.
+# What `orberad node call` and `orberad mcp` boot, and what it brought.
 LIGHT = """
 import json, os, sys
-from agentctl_core import builtin
-from agentctl_core.kernel import boot, config
-from agentctl_core.kernel.paths import Paths
+from orberad import builtin
+from orberad.kernel import boot, config
+from orberad.kernel.paths import Paths
 paths = Paths.from_env()
 settings = config.load(paths)
 found = boot.boot(
@@ -44,7 +44,7 @@ def test_it_is_light_and_complete(env):
     found = json.loads(done.stdout)
     assert "limits_show" in found["tools"] and "limits.statusline" in found["launch"]
     assert {"limits.windows", "limits.usage"} <= set(found["ops"])
-    ours = {m.partition(".")[2] for m in found["modules"] if m.startswith("actl_limits.")}
+    ours = {m.partition(".")[2] for m in found["modules"] if m.startswith("orberad_limits.")}
     assert ours <= {"node", "chain", "mcp", "settings", "statusline", "text", "model"}
     assert not {"starlette", "uvicorn"} & set(found["modules"])
 
@@ -54,9 +54,9 @@ def test_the_two_operations(env, tmp_path):
 
     def call(op: str, payload: dict) -> dict:
         request = json.dumps({"v": 1, "op": op, "from": "box2", "payload": payload})
-        done = actl(env, "node", "call", op, person=False, stdin=request)
+        done = orberad(env, "node", "call", op, person=False, stdin=request)
         mark, version, answer = done.stdout.splitlines()[-1].split(" ", 2)
-        assert (mark, version) == ("ACTL-NODE", "1"), done.stdout + done.stderr
+        assert (mark, version) == ("ORBERAD-NODE", "1"), done.stdout + done.stderr
         return json.loads(answer)
 
     windows = call("limits.windows", {"path": "/srv"})

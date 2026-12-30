@@ -1,4 +1,4 @@
-"""The Limits plugin of agentctl-core: usage windows of the coding harnesses, cost and
+"""The Limits plugin of orberad: usage windows of the coding harnesses, cost and
 throughput."""
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ class _Contributor:
     optional: tuple[str, ...] = ()
 
     def register(self, api: Any) -> None:
-        from actl_limits import contrib
+        from orberad_limits import contrib
 
         contrib.register(api)
 

@@ -5,13 +5,13 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.errors import Refused
 
-from actl_limits import fleet
-from actl_limits.files import read, store
-from actl_limits.settings import Settings
 from conftest import DAY, NOW, used
+from orberad_limits import fleet
+from orberad_limits.files import read, store
+from orberad_limits.settings import Settings
 
 QUIET = Settings(codex_home="/x")
 

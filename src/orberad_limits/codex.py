@@ -8,7 +8,7 @@ import stat
 from collections.abc import Mapping
 from pathlib import Path
 
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.store import JsonStore
 
 from .files import plain
 from .model import WINDOWS, window
