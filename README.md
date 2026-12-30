@@ -1,5 +1,7 @@
 # orberad-limits
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 See how much of the usage windows of your coding harnesses is left, and what each agent used. A plugin of
 [Orberad](https://github.com/Vasissualiyp/orberad).
 
