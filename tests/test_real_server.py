@@ -114,7 +114,8 @@ def record_of(home: Path) -> dict:
 
 
 def test_a_started_claude_has_the_recorder_beside_the_hooks(claude, server, tmp_path):
-    reply = server.owner.post("/api/new", {"kind": "claude", "cwd": str(tmp_path)})
+    body = {"kind": "claude", "cwd": str(tmp_path), "via": "click"}
+    reply = server.owner.post("/api/new", body)
     assert reply.status == 200, reply.body
     file = Path(record_of(server.home)["run_dir"]) / "claude-settings.json"
     settings = json.loads(file.read_text())
